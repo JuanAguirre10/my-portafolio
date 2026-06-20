@@ -47,12 +47,12 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    slug: 'boda-juan-alessandra',
-    title: 'Boda Juan & Alessandra',
-    description: 'Sitio web para evento de boda de cliente real. Diseño responsivo y experiencia visual cuidada desarrollado con Next.js.',
-    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1740&auto=format&fit=crop',
-    technologies: ['Next.js', 'Tailwind CSS', 'TypeScript'],
-    githubUrl: 'https://github.com/JuanAguirre10/Boda',
+    slug: 'prediccup',
+    title: 'PredicCup',
+    description: 'Aplicación de predicciones de fútbol para torneos y copas. Los usuarios realizan pronósticos de partidos y compiten en rankings en tiempo real.',
+    image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1740&auto=format&fit=crop',
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'TypeScript'],
+    githubUrl: 'https://github.com/JuanAguirre10/prediccup',
     featured: false,
   },
   {
