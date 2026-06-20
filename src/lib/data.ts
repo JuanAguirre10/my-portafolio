@@ -83,6 +83,6 @@ export const personalInfo = {
   whatsapp: 'https://wa.me/51972540056',
   github: 'https://github.com/JuanAguirre10',
   linkedin: 'https://www.linkedin.com/in/juan-a-1a5b9414b',
-  siteUrl: 'https://tuportafolio.vercel.app',
+  siteUrl: 'https://juanaguirre.ddns.net',
   avatar: '/foto.jpeg',
 };
