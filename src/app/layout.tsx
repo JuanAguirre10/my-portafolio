@@ -3,7 +3,9 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { LanguageProvider } from '@/components/LanguageProvider';
 import { personalInfo } from '@/lib/data';
+import { en } from '@/locales/en';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -14,40 +16,40 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(personalInfo.siteUrl),
   title: {
-    default: `${personalInfo.name} - ${personalInfo.title}`,
+    default: `${personalInfo.name} - ${en.hero.title}`,
     template: `%s | ${personalInfo.name}`,
   },
-  description: personalInfo.description,
+  description: en.hero.description,
   keywords: [
-    'desarrollador web',
+    'web developer',
     'full stack',
     'next.js',
     'react',
     'typescript',
-    'portafolio',
+    'portfolio',
   ],
   authors: [{ name: personalInfo.name }],
   creator: personalInfo.name,
   openGraph: {
     type: 'website',
-    locale: 'es_ES',
+    locale: 'en_US',
     url: personalInfo.siteUrl,
-    title: `${personalInfo.name} - ${personalInfo.title}`,
-    description: personalInfo.description,
-    siteName: 'Portafolio',
+    title: `${personalInfo.name} - ${en.hero.title}`,
+    description: en.hero.description,
+    siteName: 'Portfolio',
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: `${personalInfo.name} - Portafolio`,
+        alt: `${personalInfo.name} - Portfolio`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${personalInfo.name} - ${personalInfo.title}`,
-    description: personalInfo.description,
+    title: `${personalInfo.name} - ${en.hero.title}`,
+    description: en.hero.description,
     images: ['/og-image.jpg'],
     creator: '@username',
   },
@@ -73,15 +75,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${inter.variable}`}>
+    <html lang="en" className={`${inter.variable}`}>
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="preconnect" href="https://plus.unsplash.com" />
       </head>
-      <body className="bg-gray-50 text-gray-900" suppressHydrationWarning>
-        <Header />
-        {children}
-        <Footer />
+      <body
+        className="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100"
+        suppressHydrationWarning
+      >
+        <LanguageProvider>
+          <Header />
+          {children}
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );
