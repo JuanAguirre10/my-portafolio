@@ -4,20 +4,32 @@ export const en: Dictionary = {
     projects: 'Projects',
     about: 'About',
     langToggleAria: 'Select language',
+    themeToggleToLight: 'Switch to light mode',
+    themeToggleToDark: 'Switch to dark mode',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
   },
   hero: {
+    available: 'Available for opportunities',
     title: 'Full Stack Developer',
     description:
       'I build digital solutions where logic meets design. Software Design and Development student at Tecsup, with real projects in production.',
     viewProjects: 'View Projects',
     aboutMe: 'About Me',
+    selectedWorkEyebrow: 'SELECTED WORK',
     featuredProjects: 'Featured Projects',
+    viewAllProjects: 'View all',
+    chipRepos: '56+ repos',
+    chipTecsup: '5th · Tecsup',
   },
   projectsPage: {
+    eyebrow: 'ARCHIVE',
     title: 'My Projects',
     subtitle: 'A collection of projects I have worked on',
-    backToProjects: '← Back to Projects',
+    filterAll: 'All',
+    backToProjects: 'Back to Projects',
     technologiesUsed: 'Technologies Used',
+    detailsHeading: 'Project Details',
     viewDemo: 'View Demo',
     viewCode: 'View Code',
     notFoundTitle: 'Project not found',
@@ -65,6 +77,7 @@ export const en: Dictionary = {
     },
   },
   about: {
+    eyebrow: 'PROFILE',
     heading: 'Who am I?',
     bio: [
       'I am Juan Alexis Aguirre Saavedra, a 5th-semester student in Software Design and Development at Tecsup, Lima.',
@@ -102,25 +115,38 @@ export type Dictionary = {
     projects: string;
     about: string;
     langToggleAria: string;
+    themeToggleToLight: string;
+    themeToggleToDark: string;
+    openMenu: string;
+    closeMenu: string;
   };
   hero: {
+    available: string;
     title: string;
     description: string;
     viewProjects: string;
     aboutMe: string;
+    selectedWorkEyebrow: string;
     featuredProjects: string;
+    viewAllProjects: string;
+    chipRepos: string;
+    chipTecsup: string;
   };
   projectsPage: {
+    eyebrow: string;
     title: string;
     subtitle: string;
+    filterAll: string;
     backToProjects: string;
     technologiesUsed: string;
+    detailsHeading: string;
     viewDemo: string;
     viewCode: string;
     notFoundTitle: string;
   };
   projectTranslations: Record<string, { title: string; description: string }>;
   about: {
+    eyebrow: string;
     heading: string;
     bio: string[];
     stats: { value: string; label: string }[];

@@ -36,44 +36,60 @@ export default function AboutContent() {
   ];
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">
-          {t.about.heading}
-        </h1>
+    <div className="relative overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-tech-grid"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[300px] bg-hero-glow"
+        aria-hidden="true"
+      />
 
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
-          <div className="md:col-span-1">
-            <div className="relative w-full aspect-square rounded-lg overflow-hidden">
-              <Image
-                src={personalInfo.avatar}
-                alt={personalInfo.name}
-                fill
-                className="object-cover object-top"
-                loading="lazy"
-                sizes="(max-width: 768px) 100vw, 33vw"
-              />
-            </div>
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <header className="mb-12">
+          <p className="font-mono text-xs tracking-widest uppercase text-indigo-600 dark:text-indigo-400 mb-3">
+            {`// ${t.about.eyebrow}`}
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            {t.about.heading}
+          </h1>
+        </header>
+
+        <div className="grid md:grid-cols-[260px_1fr] gap-8 sm:gap-10 mb-14 items-start">
+          <div className="relative aspect-[4/5] w-full max-w-[260px] rounded-2xl overflow-hidden border border-zinc-200/90 dark:border-white/[0.1] bg-zinc-100 dark:bg-[#111114] shadow-xl shadow-zinc-950/10 dark:shadow-black/40">
+            <Image
+              src={personalInfo.avatar}
+              alt={personalInfo.name}
+              fill
+              className="object-cover object-top"
+              priority
+              sizes="(max-width: 768px) 260px, 260px"
+            />
           </div>
-          <div className="md:col-span-2">
-            {t.about.bio.map((paragraph, index) => (
-              <p
-                key={index}
-                className={`text-gray-700 dark:text-gray-300 ${
-                  index === t.about.bio.length - 1 ? 'mb-6' : 'mb-4'
-                }`}
-              >
-                {paragraph}
-              </p>
-            ))}
 
-            <div className="flex gap-8 pt-6 border-t border-gray-200 dark:border-gray-800">
+          <div className="flex flex-col gap-6">
+            <div className="rounded-2xl border border-zinc-200/90 dark:border-white/[0.08] bg-white dark:bg-[#111114] p-6 sm:p-8 space-y-4">
+              {t.about.bio.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="text-base text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-3 gap-4">
               {t.about.stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-zinc-200/90 dark:border-white/[0.08] bg-white dark:bg-[#111114] p-4 sm:p-5 hover:border-indigo-500/40 dark:hover:border-indigo-400/40 transition-colors"
+                >
+                  <p className="font-mono text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white">
                     {stat.value}
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                     {stat.label}
                   </p>
                 </div>
@@ -83,18 +99,23 @@ export default function AboutContent() {
         </div>
 
         <section>
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+          <p className="font-mono text-xs tracking-widest uppercase text-indigo-600 dark:text-indigo-400 mb-2">
+            02 // STACK
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight text-zinc-950 dark:text-white mb-6">
             {t.about.stackHeading}
           </h2>
-          <div className="flex flex-col gap-4">
-            {skills.map((block) => (
+          <div className="grid md:grid-cols-2 gap-4">
+            {skills.map((block, index) => (
               <div
                 key={block.category}
-                className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm"
+                className={`rounded-2xl border border-zinc-200/90 dark:border-white/[0.08] bg-white dark:bg-[#111114] overflow-hidden hover:border-indigo-500/35 dark:hover:border-indigo-400/35 transition-colors ${
+                  index === skills.length - 1 ? 'md:col-span-2' : ''
+                }`}
               >
-                <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-                  <span className="text-lg">{block.icon}</span>
-                  <span className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                <div className="flex items-center gap-2.5 px-5 py-3.5 border-b border-zinc-100 dark:border-white/[0.06]">
+                  <span className="text-base">{block.icon}</span>
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     {block.category}
                   </span>
                 </div>
@@ -102,7 +123,7 @@ export default function AboutContent() {
                   {block.items.map((skill) => (
                     <span
                       key={skill}
-                      className="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full px-4 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-200"
+                      className="font-mono text-xs bg-zinc-100 dark:bg-white/[0.05] border border-zinc-200/80 dark:border-white/[0.08] rounded-md px-3 py-1.5 text-zinc-700 dark:text-zinc-200"
                     >
                       {skill}
                     </span>
